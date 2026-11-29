@@ -15,8 +15,9 @@ export default function PortfolioPage() {
     <>
       <PageHero
         crumb="Portfolio"
-        title="Our Portfolio"
-        subtitle="A selection of e-commerce stores, business websites, lead-generation funnels and SaaS sites we have designed, built or improved."
+        image="/images/hero-design.jpg"
+        title={<>Work that <span className="serif grad-text">speaks</span> for itself.</>}
+        subtitle="E-commerce stores, business websites, lead-generation funnels and SaaS sites. Hover any project to scroll through the live page."
       />
       <section className="section">
         <div className="container">

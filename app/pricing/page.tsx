@@ -54,7 +54,7 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <PageHero crumb="Pricing" title="Pricing & Plans" subtitle="Clear starting prices. Every project gets a written, fixed-price proposal before any work begins." />
+      <PageHero crumb="Pricing" image="/images/payment.jpg" title={<>Simple, <span className="serif grad-text">transparent</span> pricing.</>} subtitle="Clear starting prices. Every project gets a written, fixed-price proposal before any work begins." />
 
       <section className="section">
         <div className="container">
@@ -65,7 +65,7 @@ export default function PricingPage() {
                 <h3>{p.name}</h3>
                 <p>{p.desc}</p>
                 <div className="price">{p.price}</div>
-                <small style={{ color: "var(--muted)" }}>{p.note}</small>
+                <small className="price-note">{p.note}</small>
                 <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
                 <Link href="/contact" className={`btn ${p.featured ? "btn-primary" : "btn-outline"}`}>Request a Quote</Link>
               </div>

@@ -7,12 +7,19 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-big">
+          <div>
+            Let&apos;s build your next<br />
+            <span className="serif grad-text">digital product.</span>
+          </div>
+          <Link href="/contact" className="btn btn-primary">Get a Free Quote <span className="arrow">→</span></Link>
+        </div>
         <div className="footer-grid">
           <div>
             <Logo />
             <p>
-              {site.name} designs and develops custom websites, mobile apps, e-commerce stores and
-              software integrations for businesses worldwide, from concept to launch.
+              {site.name} designs and develops custom websites, mobile apps, e-commerce stores and software
+              integrations for businesses worldwide, from concept to launch.
             </p>
           </div>
           <div>
@@ -44,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {year} {site.name}. All rights reserved. Registered in Wyoming, USA.</span>
+          <span>© {year} {site.name}. All rights reserved. A Wyoming limited liability company.</span>
           <span>
             <Link href="/privacy-policy">Privacy</Link>
             <Link href="/terms-of-service">Terms</Link>

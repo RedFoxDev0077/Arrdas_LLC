@@ -10,7 +10,18 @@ export const categories: { key: Category; label: string; thumb: string }[] = [
 
 export type Project = { name: string; url: string; category: Category; summary: string };
 
-export const projects: Project[] = [
+/**
+ * Domains hidden from the public portfolio. As of Nov 2026 these URLs did not show the client's site:
+ * - hartzlerfamilydairy.com was serving casino spam (looks compromised)
+ * - missboon.com was a parked "domain for sale" page
+ * Remove a domain from this list once its site is back online.
+ */
+const hidden = new Set(["hartzlerfamilydairy.com", "missboon.com"]);
+
+/** Sites without a usable screenshot (blocked bots, endless loaders, or unreachable). They get a branded card. */
+export const noShot = new Set(["cipherskincare.com", "darwinai.co", "landyachtz.com", "pichiavo.com", "steffiedeleeuw.nl", "airmoto.co", "fabbrica.dk"]);
+
+const allProjects: Project[] = [
   // Shopify
   { name: "Mollyjogger", url: "https://mollyjogger.com", category: "shopify", summary: "Outdoor apparel and goods brand storefront with a story-driven catalog." },
   { name: "Deny Designs", url: "https://denydesigns.com", category: "shopify", summary: "Artist-designed home décor store with a large, filterable product catalog." },
@@ -55,3 +66,15 @@ export const projects: Project[] = [
 ];
 
 export const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+export const projects = allProjects.filter((p) => !hidden.has(domainOf(p.url)));
+
+export const hasShot = (url: string) => !noShot.has(domainOf(url));
+
+/** Local screenshot path (generated into /public/portfolio). */
+export const shotOf = (url: string) =>
+  `/portfolio/${url.replace(/^https?:\/\//, "").replace(/\/+$/, "").replace(/^www\./, "").replace(/\./g, "-")}.jpg`;
+
+/** Mixed selection shown on the home page. */
+const featuredDomains = ["denydesigns.com", "mybirdbuddy.com", "noma.dk", "floordaddy.com", "dowsedesign.co.uk", "radar.com"];
+export const featured = featuredDomains.map((d) => projects.find((p) => domainOf(p.url) === d)!).filter(Boolean);
