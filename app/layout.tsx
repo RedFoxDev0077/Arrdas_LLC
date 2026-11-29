@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import RevealObserver from "@/components/RevealObserver";
+import Preloader from "@/components/Preloader";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -55,12 +56,15 @@ const orgJsonLd = {
   },
   areaServed: "Worldwide",
   openingHours: "Mo-Fr 09:00-18:00",
+  logo: `${site.url}/logo.svg`,
+  image: `${site.url}/logo.svg`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${serif.variable}`}>
       <body>
+        <Preloader />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <Header />
         <main>{children}</main>
